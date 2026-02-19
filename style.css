@@ -1,0 +1,122 @@
+body {
+    margin: 0;
+    background: #d6872c;
+    overflow-x: hidden;
+    overflow-y: auto;
+    font-family: Arial, sans-serif;
+}
+
+/* Big background text */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    z-index: 3; /* text stays in front */
+    pointer-events: none;
+}
+
+/* Invisible blur zone behind the text */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    backdrop-filter: blur(6px); /* adjust blur strength */
+    z-index: -1;
+}
+
+.hero button {
+    pointer-events: auto; /* re-enable clicks on the button */
+}
+
+.background-text {
+    margin: 0 0 20px 0;
+    font-size: clamp(2rem, 8vw, 5rem);
+    max-width: 90vw;
+    line-height: 1.1;
+    color: black;
+    text-shadow: 0px 2px 6px rgba(0,0,0,0.25);
+}
+
+#show-btn {
+    position: absolute;
+    top: 65%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 24px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 8px;
+    background: #ffb6c1;
+    cursor: pointer;
+    z-index: 4;
+}
+
+#show-btn:hover {
+    background: #ff9bb0;
+}
+
+#surprise-cat {
+    position: absolute;
+    top: 75%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+}
+
+#surprise-text {
+    display: none;
+    text-align: center;
+    font-size: 1.5rem;
+    margin: 20px auto;
+    color: #333;
+    width: 100%;
+    z-index: 3;
+}
+
+/* Floating cat images */
+#cat-container {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.cat {
+    position: absolute;
+    animation: float linear infinite;
+    z-index: 1;
+}
+
+/* Animation keyframes */
+@keyframes float {
+    from {
+        transform: translateX(-150px);
+    }
+    to {
+        transform: translateX(110vw);
+    }
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+    .cat {
+        width: 50px;
+    }
+    .background-text {
+        font-size: 18vw;
+    }
+}
+
+@media (max-width: 600px) {
+    .background-text {
+        font-size: 18vw;
+        top: 45%; /* nudges it up slightly */
+    }
+
+
+}
